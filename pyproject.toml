@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-memory-crdb"
+version = "0.1.0"
+description = "Agent with persistent, globally-distributed memory powered by CockroachDB MCP Server + AWS."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.9"
+authors = [{name = "0xConsole"}]
+keywords = ["cockroachdb", "mcp", "agent", "memory", "aws", "persistent-memory", "langchain"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "httpx>=0.24",
+    "rich>=13.0",
+    "pydantic>=2.0",
+    "click>=8.0",
+]
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.0"]
+aws = ["boto3>=1.34"]
+langchain = ["langchain-cockroachdb>=0.1.0", "langchain>=0.1.0"]
+web = ["fastapi>=0.100", "uvicorn>=0.20", "jinja2>=3.0"]
+test = ["pytest>=7.0", "pytest-cov>=4.0", "pytest-asyncio>=0.21"]
+dev = ["ruff>=0.1", "mypy>=1.0"]
+
+[project.scripts]
+agent-memory = "agent_memory.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/0xConsole/agent-memory-crdb"
+Repository = "https://github.com/0xConsole/agent-memory-crdb"
+Issues = "https://github.com/0xConsole/agent-memory-crdb/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
